@@ -17,9 +17,12 @@
 # define STRUCT_ALIGNMENT_32 32
 # define ESC_KEY 65307
 
-#ifndef EPILSON
+#ifndef EPSILON
 # define EPSILON 0.001
 #endif
 
+#ifndef DYNAMIC_EPSILON
+# define DYNAMIC_EPSILON 0.001
+#endif
 
 #endif //MACROS_H

@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 # include <math.h>
-# include "physic/ray.h"
+# include "core/ray.h"
 #include "maths/point.h"
 #include "maths/vec4.h"
 

@@ -1,5 +1,5 @@
 #include "camera.h"
-#include "physic/ray.h"
+#include "core/ray.h"
 
 float	compute_pixel_size(t_cam *c, const int width, const int height, const uint8_t fov)
 {

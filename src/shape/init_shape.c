@@ -25,9 +25,9 @@ int	init_plane(t_plane *p)
 	p->pt.dx = init_vector(sizeof(float), SIZE_VECTOR);
 	p->pt.dy = init_vector(sizeof(float), SIZE_VECTOR);
 	p->pt.dz = init_vector(sizeof(float), SIZE_VECTOR);
-	p->pr.r = init_vector(sizeof(float), SIZE_VECTOR);
-	p->pr.g = init_vector(sizeof(float), SIZE_VECTOR);
-	p->pr.b = init_vector(sizeof(float), SIZE_VECTOR);
+	p->pr.r = init_vector(sizeof(uint8_t), SIZE_VECTOR);
+	p->pr.g = init_vector(sizeof(uint8_t), SIZE_VECTOR);
+	p->pr.b = init_vector(sizeof(uint8_t), SIZE_VECTOR);
 	if (!p->pt.x || !p->pt.y || !p->pt.z || \
 !p->pr.r || !p->pr.g || !p->pr.b || !p->pt.dx || !p->pt.dy || !p->pt.dz)
 		return (1);
@@ -44,9 +44,9 @@ int	init_cylinder(t_cylinder *c)
 	c->ct.dz = init_vector(sizeof(float), SIZE_VECTOR);
 	c->ct.radius = init_vector(sizeof(float), SIZE_VECTOR);
 	c->ct.height = init_vector(sizeof(float), SIZE_VECTOR);
-	c->cr.r = init_vector(sizeof(float), SIZE_VECTOR);
-	c->cr.g = init_vector(sizeof(float), SIZE_VECTOR);
-	c->cr.b = init_vector(sizeof(float), SIZE_VECTOR);
+	c->cr.r = init_vector(sizeof(uint8_t), SIZE_VECTOR);
+	c->cr.g = init_vector(sizeof(uint8_t), SIZE_VECTOR);
+	c->cr.b = init_vector(sizeof(uint8_t), SIZE_VECTOR);
 	if (!c->ct.x || !c->ct.y || !c->ct.z || !c->ct.radius || !c->ct.height || \
 !c->cr.r || !c->cr.g || !c->cr.b)
 		return (1);

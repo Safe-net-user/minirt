@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include "vector.h"
 #include "macros.h"
+#include "maths/vec4.h"
 
 typedef struct s_plane_tracer
 {
@@ -30,6 +31,15 @@ typedef struct s_plane
 	t_pr	pr;
 }	t_plane;
 
+static inline __attribute__((always_inline)) t_vec4	normal_pl(const t_plane pl, const size_t index)
+{
+	return (normalize_vector(
+		set_vec4(
+			((float *)pl.pt.dx->buffer)[index],
+			((float *)pl.pt.dy->buffer)[index],
+			((float *)pl.pt.dz->buffer)[index]
+		)));
+}
 _Static_assert(sizeof(t_pt) == 64, "maximum pt struct size exceeded");
 _Static_assert(sizeof(t_pr) == 32, "maximum pr struct size exceeded");
 

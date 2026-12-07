@@ -29,7 +29,7 @@ typedef struct s_sphere
 	t_sr	sr;
 }	t_sphere;
 
-static inline t_vec4	normal_at(const t_point origin, const t_point p)
+static inline t_vec4	normal_sp(const t_point origin, const t_point p)
 {
 	return (normalize_vector(sub_points(p, origin)));
 }

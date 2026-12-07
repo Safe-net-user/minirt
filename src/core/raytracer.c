@@ -4,18 +4,21 @@
 #include "macros.h"
 #include "minirt.h"
 #include "mlx.h"
-#include "../physic/ray.h"
+#include "core/ray.h"
 #include "entity/camera.h"
-#include "physic/intersection.h"
-#include "physic/light.h"
-#include "physic/ray.h"
+#include "core/intersection.h"
 
-static void	my_mlx_put(t_mrt *mrt, int x, int y, int color)
+t_intersect intersect_any(t_mrt *mrt, t_ray r)
 {
-	char    *dst;
+	size_t id;
 
-	dst = mrt->addr + (y * mrt->ll + x * (mrt->bpp / 8));
-	*(unsigned int *)dst = color;
+	id = 0;
+	while (id < mrt->sphere.st.x->size)
+		intersect_sphere(&mrt->sphere, id++, &r);
+	id = 0;
+	while (id < mrt->plane.pt.x->size)
+		intersect_plane(&mrt->plane, id++, &r);
+	return (r.intersect);
 }
 
 static void	scene_intersect(t_mrt *mrt, t_ray *r)
@@ -25,9 +28,22 @@ static void	scene_intersect(t_mrt *mrt, t_ray *r)
 	id = 0;
 	while (id < mrt->sphere.st.x->size)
 	{
-		intersect(&mrt->sphere, id, r);
+		intersect_sphere(&mrt->sphere, id, r);
 		id++;
 	}
+	id = 0;
+	while (id < mrt->plane.pt.x->size)
+	{
+		intersect_plane(&mrt->plane, id, r);
+		id++;
+	}
+}
+
+static void	set_lut_funct(t_lutfunct *lutfunct)
+{
+	lutfunct[0] = sphere_wrapper;
+	lutfunct[1] = NULL;
+	lutfunct[2] = plane_wrapper;
 }
 
 void	launch_ray_tracer(t_mrt *mrt)
@@ -35,9 +51,9 @@ void	launch_ray_tracer(t_mrt *mrt)
 	t_ray	r;
 	size_t	x;
 	size_t	y;
-	t_vec4	normal;
-	t_point	pos;
+	t_lutfunct	lutfunct[3];
 
+	set_lut_funct(lutfunct);
 	y = 0;
 	mrt->img = mlx_new_image(mrt->mlx, WINDOW_WIDTH, WINDOW_HEIGHT);
 	mrt->addr = mlx_get_data_addr(
@@ -50,20 +66,10 @@ void	launch_ray_tracer(t_mrt *mrt)
 			r = camera_ray(mrt->cam, x, y);
 			scene_intersect(mrt, &r);
 			if (r.intersect.is_hit)
-			{
-				normal = normal_at(
-								set_point(
-									((float *)r.intersect.object.sp->st.x->buffer)[r.intersect.id],
-									((float *)r.intersect.object.sp->st.y->buffer)[r.intersect.id],
-									((float *)r.intersect.object.sp->st.z->buffer)[r.intersect.id]),
-								position(r, r.intersect.t));
-					pos = position(r, r.intersect.t);
-					my_mlx_put(mrt, x, y, lighting_sphere(&mrt->sphere, mrt->amb_light, mrt->light, r.intersect.id, pos, normal, negate_vector(r.direction), is_shadowed(mrt, normal, pos)));
-			}
+				lutfunct[r.intersect.shape_t](mrt, r, x, y);
 			x++;
 		}
 		y++;
 	}
-	mlx_put_image_to_window(
-		mrt->mlx, mrt->mlx_win, mrt->img, 0, 0);
+	mlx_put_image_to_window(mrt->mlx, mrt->mlx_win, mrt->img, 0, 0);
 }

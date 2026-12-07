@@ -28,6 +28,14 @@ int	free_mlx_mrt(t_mrt *mrt)
 	exit(0);
 }
 
+void	my_mlx_put(t_mrt *mrt, int x, int y, const int color)
+{
+	char    *dst;
+
+	dst = mrt->addr + (y * mrt->ll + x * (mrt->bpp / 8));
+	*(unsigned int *)dst = color;
+}
+
 int	key_hook(int keycode, void *param)
 {
 	t_mrt	*mrt;

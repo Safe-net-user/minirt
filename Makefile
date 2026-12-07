@@ -92,7 +92,7 @@ LDLIBS			:= -lm -lft -lmlx -lXext -lX11
 SOURCES			:= \
 $(SRC)/main.c \
 $(SRC)/$(CORE)/raytracer.c \
-$(SRC)/$(CORE)/world.c \
+$(SRC)/$(CORE)/shape_wrapper.c \
 $(SRC)/$(ENTITY)/camera.c \
 $(SRC)/$(PARSER)/parser.c \
 $(SRC)/$(PARSER)/parse_blanks.c \
@@ -107,8 +107,8 @@ $(SRC)/$(PARSER)/parser_utils.c \
 $(SRC)/$(MATHS)/transformations.c \
 $(SRC)/$(MATHS)/matrix3.c \
 $(SRC)/$(MATHS)/matrix4.c \
-$(SRC)/$(PHYSIC)/intersection.c \
-$(SRC)/$(PHYSIC)/ray.c \
+$(SRC)/$(CORE)/intersection.c \
+$(SRC)/$(CORE)/ray.c \
 $(SRC)/$(PHYSIC)/light.c \
 $(SRC)/$(SHAPE)/cylinder.c \
 $(SRC)/$(SHAPE)/free_shape.c \

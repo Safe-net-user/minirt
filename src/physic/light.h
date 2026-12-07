@@ -8,6 +8,8 @@
 #include "shape/sphere.h"
 #include "shape/color.h"
 
+typedef struct s_mrt t_mrt;
+
 typedef struct s_light_data {
 	t_point	p;
 	t_vec4	c;
@@ -36,6 +38,7 @@ static inline __attribute__((always_inline)) t_rgba	compute_ambient(const t_rgba
 	return (mul_rgba_by_rgba(object_color, mul_rgba(div_rgba(set_rgba(al.r, al.g, al.b, 0.0f), 255), al.ratio)));
 }
 
-int	lighting_sphere(t_sphere *sp, t_amb_light al, t_light light, size_t id, t_point point, t_vec4 v_normal, t_vec4 v_eye, int is_shadowed);
+int	lighting(t_rgba obj_color, t_amb_light al, t_light light, t_point point, t_vec4 v_normal, int is_shadowed);
+int is_shadowed(t_mrt *mrt,  t_vec4 normal, t_point p);
 
 #endif //LIGHT_H
